@@ -22,22 +22,21 @@ vector<int> twoSum(const vector<int> &nums, int target)
 {
     // Собираем словарь, где ключи - это элементы массива, а значения - индексы
     unordered_map<int, int> map;
-    for (size_t i = 0; i < nums.size(); ++i)
-    {
-        map[nums[i]] = i;
-    }
 
     // Проходим по всему массиву и выбираем потениальным решением каждый элемент
     for (int i = 0; i < (int)nums.size(); ++i)
     {
         // Если nums[i] является решением, то в словаре должен находиться элемент с ключом target - nums[i]
         // num[i] + x = target => x = target - num[i]
-        int subtrahend = target - nums[i];
+        int diff = target - nums[i];
         // Если найден такой ключ и его значение не равно индексу элемента, т.к. нельзя использовать один и тот же элемент дважды
-        if (map.contains(subtrahend) && map[subtrahend] != i)
+        auto elem = map.find(diff);
+        if (elem != map.end())
         {
-            return {i, map[subtrahend]};
+            return {i, elem->second};
         }
+        // Сразу заполняем хеш-таблицу по мере прохождения по массиву
+        map[nums[i]] = i;
     }
 
     return {};
@@ -47,7 +46,7 @@ vector<int> twoSum(const vector<int> &nums, int target)
 void runTest(int testId, const vector<int> &nums, int target, vector<int> expected)
 {
     vector<int> result = twoSum(nums, target);
-    
+
     sort(result.begin(), result.end());
     sort(expected.begin(), expected.end());
 
@@ -61,7 +60,7 @@ int main()
 {
     runTest(1, {2, 7, 11, 15}, 9, {0, 1});
     runTest(2, {3, 2, 4}, 6, {1, 2});
-    runTest(3, {3, 3}, 6, {0, 1});
+    runTest(3, {0, 1, 2, 3, 9, 8, 7, 3}, 6, {3, 7});
     runTest(4, {-1, -3, 4, 2}, -1, {1, 3});
     runTest(5, {100000, -100000, 5, 3}, 0, {0, 1});
 
