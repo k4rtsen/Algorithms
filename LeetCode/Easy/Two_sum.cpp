@@ -36,7 +36,7 @@ vector<int> twoSum(const vector<int> &nums, int target)
             return {i, elem->second};
         }
         // Сразу заполняем хеш-таблицу по мере прохождения по массиву
-        map[nums[i]] = i;
+        map.insert({nums[i], i});
     }
 
     return {};
