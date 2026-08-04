@@ -4,17 +4,18 @@ import time
 import tabulate
 
 
+# time: O(NlogN)
+# space: O(1)
 def contains_duplicate_v1(nums: list[int]) -> bool:
-    for i in range(len(nums) - 1):
-        if nums[i] == nums[i + 1]:
-            return True
-    nums.sort()
-    for i in range(len(nums) - 1):
-        if nums[i] == nums[i + 1]:
+    sorted_nums = sorted(nums)
+    for i in range(len(sorted_nums) - 1):
+        if sorted_nums[i] == sorted_nums[i + 1]:
             return True
     return False
 
 
+# time: O(N)
+# space: O(N)
 def contains_duplicate_v2(nums: list[int]) -> bool:
     seen = set()
     for val in nums:
@@ -24,11 +25,13 @@ def contains_duplicate_v2(nums: list[int]) -> bool:
     return False
 
 
-def contains_duplicate_fastest(nums: list[int]) -> bool:
+# time: O(N) - without early return, worse v2
+# space: O(N)
+def contains_duplicate_v3(nums: list[int]) -> bool:
     return len(nums) != len(set(nums))
 
 
-def run_testes(test_count: int, list_size: int, min_el: int, max_el: int):
+def run_tests(test_count: int, list_size: int, min_el: int, max_el: int):
     data = []
     for i in range(test_count):
         test = [
@@ -46,12 +49,12 @@ def run_testes(test_count: int, list_size: int, min_el: int, max_el: int):
         timer2 = end_time - start_time
 
         start_time = time.perf_counter()
-        fastest = contains_duplicate_fastest(test)
+        v3 = contains_duplicate_v3(test)
         end_time = time.perf_counter()
-        timer_fastest = end_time - start_time
+        timer3 = end_time - start_time
 
-        assert v1 == v2 == fastest
-        data.append([len(test), timer1, timer2, timer_fastest])
+        assert v1 == v2 == v3
+        data.append([len(test), timer1, timer2, timer3])
 
     headers = ["Len", "v1", "v2", "fast"]
     print("All tests successfully passed!!!")
@@ -62,4 +65,4 @@ N = 100
 SIZE = 100000
 MIN = -100000
 MAX = 100000
-run_testes(N, SIZE, MIN, MAX)
+run_tests(N, SIZE, MIN, MAX)
