@@ -53,7 +53,7 @@ void runTest(int testId, const vector<int> &nums, int target, vector<int> expect
     // assert проверяет условие: если оно ложно, программа завершится с ошибкой
     assert(result == expected);
 
-    std::cout << "Тест " << testId << " УСПЕШНО пройден!\n";
+    cout << "Тест " << testId << " УСПЕШНО пройден!\n";
 }
 
 int main()

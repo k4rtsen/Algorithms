@@ -72,7 +72,7 @@ void runRandomTests(int testsCount, int maxVectorSize)
         fillVector(test, MIN, MAX);
 
         assert(containsDuplicate_v1(test) == containsDuplicate_v2(test));
-        std::cout << "Тест " << i + 1 << " УСПЕШНО пройден!\n";
+        cout << "Тест " << i + 1 << " УСПЕШНО пройден!\n";
     }
 }
 
