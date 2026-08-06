@@ -28,9 +28,9 @@ vector<int> twoSum(const vector<int> &nums, int target)
     {
         // Если nums[i] является решением, то в словаре должен находиться элемент с ключом target - nums[i]
         // num[i] + x = target => x = target - num[i]
-        int diff = target - nums[i];
+        int diff{target - nums[i]};
         // Если найден такой ключ и его значение не равно индексу элемента, т.к. нельзя использовать один и тот же элемент дважды
-        auto elem = map.find(diff);
+        auto elem{map.find(diff)};
         if (elem != map.end())
         {
             return {i, elem->second};
@@ -45,7 +45,7 @@ vector<int> twoSum(const vector<int> &nums, int target)
 // Вспомогательная функция для проверки результатов
 void runTest(int testId, const vector<int> &nums, int target, vector<int> expected)
 {
-    vector<int> result = twoSum(nums, target);
+    vector<int> result{twoSum(nums, target)};
 
     sort(result.begin(), result.end());
     sort(expected.begin(), expected.end());
@@ -53,7 +53,7 @@ void runTest(int testId, const vector<int> &nums, int target, vector<int> expect
     // assert проверяет условие: если оно ложно, программа завершится с ошибкой
     assert(result == expected);
 
-    cout << "Тест " << testId << " УСПЕШНО пройден!\n";
+    cout << "All tests successfully passed!!!\n";
 }
 
 int main()

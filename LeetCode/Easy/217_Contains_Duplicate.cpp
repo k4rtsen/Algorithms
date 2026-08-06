@@ -68,17 +68,17 @@ void runRandomTests(int testsCount, int maxVectorSize)
     constexpr int MIN = -10000, MAX = 10000;
     for (int i = 0; i < testsCount; ++i)
     {
-        vector<int> test(randInt(0, maxVectorSize));
+        vector<int> test(randInt(0, maxVectorSize), 0);
         fillVector(test, MIN, MAX);
 
         assert(containsDuplicate_v1(test) == containsDuplicate_v2(test));
-        cout << "Тест " << i + 1 << " УСПЕШНО пройден!\n";
     }
+    cout << "All tests successfully passed!!!\n";
 }
 
 int main()
 {
-    constexpr int N = 10000, SIZE = 100;
+    constexpr int N{10000}, SIZE{100};
     runRandomTests(N, SIZE);
 
     return 0;

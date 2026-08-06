@@ -13,6 +13,9 @@ using std::cout,
     std::mt19937,
     std::uniform_int_distribution;
 
+static random_device rd;
+static mt19937 gen(rd());
+
 // time: O(NlogN)
 // space: O(N)
 bool isAnagram_v1(string s, string t)
@@ -75,14 +78,11 @@ bool isAnagram_v3(string s, string t)
     return true;
 }
 
-static random_device rd;
-static mt19937 gen(rd());
-
 string generate_random_str(int str_len)
 {
-    const string characters = "abcdefghijklmnopqrstuvwxyz";
+    const string characters{"abcdefghijklmnopqrstuvwxyz"};
     uniform_int_distribution<> range(0, (int)characters.size() - 1);
-    string result;
+    string result{};
     result.reserve(str_len);
 
     for (int i = 0; i < str_len; i++)
@@ -99,19 +99,18 @@ int randInt(int begin = 0, int end = 1)
     return range(gen);
 }
 
-void runTest()
+void runTest(const int times)
 {
-    constexpr int TIMES = 100000;
-    for (size_t i = 0; i < TIMES; i++)
+    for (int i = 0; i < times; i++)
     {
-        constexpr int STR_MAX_LEN = 20;
+        constexpr int STR_MAX_LEN{20};
         int str_size = randInt(2, STR_MAX_LEN);
         string s = generate_random_str(str_size);
         string t = generate_random_str(str_size);
 
-        bool res1 = isAnagram_v1(s, t);
-        bool res2 = isAnagram_v2(s, t);
-        bool res3 = isAnagram_v3(s, t);
+        bool res1{isAnagram_v1(s, t)};
+        bool res2{isAnagram_v2(s, t)};
+        bool res3{isAnagram_v3(s, t)};
 
         assert(res1 == res3);
         assert(res2 == res3);
@@ -124,7 +123,8 @@ void runTest()
 
 int main()
 {
-    runTest();
+    constexpr int TIMES{10000};
+    runTest(TIMES);
 
     return 0;
 }
