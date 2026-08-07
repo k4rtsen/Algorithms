@@ -1,11 +1,17 @@
 import random
 
 
+# time: O(log10 N) — build string + reverse + compare, each a pass over the digits
+# space: O(log10 N) — two string objects created (original + reversed)
 def isPalindrome_v1(x: int) -> bool:
     return str(x) == str(x)[::-1]
 
 
+# time: O(log10 N) — one pass, without first counting the numbers
+# space: O(1)
 def isPalindrome_v2(x: int) -> bool:
+    if x < 0:
+        return False
     if x > 0 and x % 10 == 0:
         return False
     r_x = 0

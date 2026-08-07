@@ -10,15 +10,15 @@ using std::cout,
     std::mt19937,
     std::uniform_int_distribution;
 
-// time: O(N)
+// time: O(log10 N) — one pass to count the digits + up to d/2 iterations of the reversal
 // space: O(1)
 bool isPalindrome_v1(unsigned x)
 {
     if (x > 0 && x % 10 == 0)
         return false;
 
-    short digits {0};
-    unsigned x_copy {x};
+    short digits{0};
+    unsigned x_copy{x};
     // figure out the count of digits
     while (x_copy > 0)
     {
@@ -26,19 +26,20 @@ bool isPalindrome_v1(unsigned x)
         ++digits;
     }
 
+    unsigned reverse_x{0};
     // we delete the last digit in the original number and add it to the end of the other one
     for (int i = 0; i < digits / 2; ++i)
     {
-        x_copy = x_copy * 10 + x % 10;
+        reverse_x = reverse_x * 10 + x % 10;
         x /= 10;
     }
     if (digits & 1)
         x /= 10;
 
-    return x == x_copy;
+    return x == reverse_x;
 }
 
-// time: O(N)
+// time: O(log10 N) — one pass, without first counting the numbers
 // space: O(1)
 bool isPalindrome_v2(unsigned x)
 {
