@@ -16,9 +16,7 @@ def isAnagram_v1(s: str, t: str) -> bool:
 def isAnagram_v2(s: str, t: str) -> bool:
     if len(s) != len(t):
         return False
-    diff = {}
-    for ch in s:
-        diff[ch] = diff.get(ch, 0) + 1
+    diff = {letter: s.count(letter) for letter in set(s)}
     for ch in t:
         diff[ch] = diff.get(ch, 0) - 1
     for val in diff.values():
@@ -53,8 +51,8 @@ def isAnagram_v4(s: str, t: str) -> bool:
 
 def run_tests(times: int):
     for i in range(times):
-        MAX_STR_LEN = 20
-        str_size = random.randint(2, MAX_STR_LEN)
+        MAX_STR_LEN = 10
+        str_size = random.randint(5, MAX_STR_LEN)
         s = "".join(random.choices(string.ascii_lowercase, k=str_size))
         t = "".join(random.choices(string.ascii_lowercase, k=str_size))
         res1 = isAnagram_v1(s, t)
@@ -71,4 +69,4 @@ def run_tests(times: int):
     print("All tests successfully passed!!!")
 
 
-run_tests(100000)
+run_tests(1000000)
