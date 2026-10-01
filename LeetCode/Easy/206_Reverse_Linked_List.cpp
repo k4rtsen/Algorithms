@@ -16,13 +16,15 @@ struct ListNode
 // space: O(1)
 ListNode *reverseList(ListNode *head)
 {
-    ListNode *curr = head, *prev = nullptr, *temp;
+    ListNode *curr = head;    // еще не обработанная часть списка
+    ListNode *prev = nullptr; // начало развернутого списка
+    ListNode *next;
     while (curr)
     {
-        temp = curr;
-        curr = curr->next;
-        temp->next = prev;
-        prev = temp;
+        next = curr->next;
+        curr->next = prev;
+        prev = curr;
+        curr = next;
     }
     return prev;
 }
@@ -51,17 +53,33 @@ vector<int> getVector(const ListNode *head)
     return arr;
 }
 
+void freeList(ListNode *head)
+{
+    while (head)
+    {
+        ListNode *temp = head;
+        head = head->next;
+        delete temp;
+    }
+}
+
 bool runTest(const vector<int> &arr)
 {
     ListNode *head = getList(arr);
     head = reverseList(head);
+    ListNode *curr = head;
+    bool result = true;
     for (int i = arr.size() - 1; i >= 0; --i)
     {
-        if (arr[i] != head->val)
-            return false;
-        head = head->next;
+        if (arr[i] != curr->val)
+        {
+            result = false;
+            break;
+        }
+        curr = curr->next;
     }
-    return true;
+    freeList(head);
+    return result;
 }
 
 int main()
