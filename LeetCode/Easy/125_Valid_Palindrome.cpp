@@ -29,7 +29,7 @@ using std::cout,
 
 // time: O(N)
 // space: O(1)
-bool isPalindrome(string s)
+bool isPalindrome(const string &s)
 {
     int l = {0}, r = {int(s.size()) - 1};
     while (l < r)
