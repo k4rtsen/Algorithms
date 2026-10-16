@@ -25,6 +25,8 @@ int cnt_pairs_with_diff_gtk(const vector<int> &sorted_arr, int k)
 // time: O(N)
 int cnt_pairs_with_diff_gtk_v2(const vector<int> &sorted_arr, int k)
 {
+    if (k < 0)
+        return -1;
     int cnt = {0};
     int r_index = {0};
     for (int i = 0; i < int(sorted_arr.size()); ++i)

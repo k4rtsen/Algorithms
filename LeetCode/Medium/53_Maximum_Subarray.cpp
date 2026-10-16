@@ -23,10 +23,10 @@ using std::cout,
 // space: O(1)
 int maxSubArray_BF(const vector<int> &nums)
 {
-    long long max_sum = {INT_MIN};
+    int max_sum = {INT_MIN};
     for (int i = 0; i < (int)nums.size(); ++i)
     {
-        long long sum = {0};
+        int sum = {0};
         for (int j = i; j < (int)nums.size(); ++j)
         {
             sum += nums[j];
@@ -39,7 +39,7 @@ int maxSubArray_BF(const vector<int> &nums)
 
 // time: O(N)
 // space: O(1)
-int maxSubArray_prefix(const vector<int> &nums)
+int maxSubArray_fast(const vector<int> &nums)
 {
     int max_end = {0}, res = {INT_MIN};
     for (int val : nums)
@@ -81,7 +81,7 @@ int main()
             cout << val << ", ";
         cout << "]\n";
         int ans1 = maxSubArray_BF(arr);
-        int ans2 = maxSubArray_prefix(arr);
+        int ans2 = maxSubArray_fast(arr);
         assert(ans1 == ans2);
         cout << "Answer: " << ans1 << '\n';
     }
