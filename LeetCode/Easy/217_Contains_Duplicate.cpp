@@ -17,6 +17,7 @@ using std::cout,
 
 // time: O(NlogN)
 // space: O(1)
+// this func sorts the nums
 bool containsDuplicate_v1(vector<int> &nums)
 {
     // O(NlogN)
@@ -35,7 +36,7 @@ bool containsDuplicate_v1(vector<int> &nums)
 bool containsDuplicate_v2(const vector<int> &nums)
 {
     unordered_set<int> seen;
-    for (const int &val : nums)
+    for (int val : nums)
     {
         if (seen.contains(val))
             return true;

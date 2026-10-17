@@ -2,11 +2,13 @@
 #include <vector>
 #include <unordered_map>
 #include <cassert>
+#include <algorithm>
 
 using std::vector,
     std::unordered_map,
     std::ostream,
-    std::cout;
+    std::cout,
+    std::sort;
 
 template <class T>
 ostream &operator<<(ostream &s, const vector<T> &v)
@@ -53,7 +55,7 @@ void runTest(int testId, const vector<int> &nums, int target, vector<int> expect
     // assert проверяет условие: если оно ложно, программа завершится с ошибкой
     assert(result == expected);
 
-    cout << "All tests successfully passed!!!\n";
+    cout << "Test #" << testId << " is successfully passed.\n";
 }
 
 int main()
@@ -63,6 +65,8 @@ int main()
     runTest(3, {0, 1, 2, 3, 9, 8, 7, 3}, 6, {3, 7});
     runTest(4, {-1, -3, 4, 2}, -1, {1, 3});
     runTest(5, {100000, -100000, 5, 3}, 0, {0, 1});
+
+    cout << "All tests successfully passed!!!\n";
 
     return 0;
 }

@@ -31,7 +31,7 @@ bool isAnagram_v1(string s, string t)
 
 // time: O(N)
 // space: O(1)
-bool isAnagram_v2(string s, string t)
+bool isAnagram_v2(const string &s, const string &t)
 {
     if (s.size() != t.size())
         return false;
@@ -55,7 +55,7 @@ bool isAnagram_v2(string s, string t)
 
 // time: O(N)
 // space: O(1), since the size of the array is fixed and independent of N (26 elements)
-bool isAnagram_v3(string s, string t)
+bool isAnagram_v3(const string &s, const string &t)
 {
     // Anagrams must be of the same length.
     if (s.size() != t.size())
